@@ -1,0 +1,19 @@
+[project]
+name = "ex1"
+version = "0.1.0"
+description = "Matrix data analysis tool"
+requires-python = ">=3.13"
+
+dependencies = [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "requests"
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false

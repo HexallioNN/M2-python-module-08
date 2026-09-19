@@ -1,13 +1,11 @@
 import importlib
-import numpy
-import pandas
-import matplotlib.pyplot
+libaries = ["pandas", "numpy", "matplotlib"]
 
-
-def check_python_installation(x: str, y: str) -> None:
+def check_python_installation(x: str, y: str) -> str:
     try:
-        importlib.import_module(x)
+        lib = importlib.import_module(x)
         print(f"[OK] {x} {y}")
+        return lib
     except ImportError as e:
         print("Error -> ", e)
         raise ImportError
@@ -15,9 +13,9 @@ def check_python_installation(x: str, y: str) -> None:
 
 if __name__ == "__main__":
     print("LOADING STATUS: Loading programs...\n")
-    check_python_installation("pandas", "(2.1.0) - Data manipulation ready")
-    check_python_installation("numpy", "(1.25.0) -Numerical computation ready")
-    check_python_installation("matplotlib", "(3.7.2) - Visualization ready")
+    pandas = check_python_installation("pandas", "(2.1.0) - Data manipulation ready")
+    numpy = check_python_installation("numpy", "(1.25.0) -Numerical computation ready")
+    matplotlib = check_python_installation("matplotlib.pyplot", "(3.7.2) - Visualization ready")
 
     print("\nAnalyzing Matrix data...")
     data = numpy.random.randint(0, 1000, 200)
@@ -26,9 +24,9 @@ if __name__ == "__main__":
     df = pandas.DataFrame({"values": data})
 
     print("Generating visualization...")
-    matplotlib.pyplot.plot(df["values"])
-    matplotlib.pyplot.title("Matrix Analysis")
-    matplotlib.pyplot.savefig("matrix_analysis.png")
+    matplotlib.plot(df["values"])
+    matplotlib.title("Matrix Analysis")
+    matplotlib.savefig("matrix_analysis.png")
 
     print("\nAnalysis complete!")
     print("Results saved to: matrix_analysis.png")
